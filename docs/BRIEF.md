@@ -21,10 +21,14 @@ TODO (not set yet)
 - [ ] The app installs and builds from a clean clone
 - [x] Core path steps 1–5 work in the deployed app (2026-11-19, https://accordgate.onrender.com/; details in README "Deploy". x402 settlement and the "ZKP" checks are simulated and labelled)
 - [x] Every simulated result is labelled as simulated (S3, 2026-11-18)
-- [ ] TODO
+- [ ] The demo script in `docs/DEMO.md` runs end to end on the live site, done for real within a day before delivery
 
 ## Out of scope (not doing)
-- TODO
+- Real zero-knowledge proofs: the jurisdiction and age checks stay self-reported and labelled simulated.
+- Real x402 settlement and CIS-3 gas sponsorship: no money moves.
+- Writing agents to the CIS-8004 contract: the registry is local.
+- State that survives restarts on the live site (Render free, accepted in the deploy slice).
+- Mainnet anything.
 
 ## Milestones
 | Date | Milestone | Done when |
@@ -44,9 +48,14 @@ TODO (not set yet)
 
 ## Open questions
 - Which store is the source of truth: the server JSON file or Firestore?
-- Which parts must be real on testnet for judging (anchoring, x402 settlement, credential checks), and which may stay simulated if labelled?
+- Which parts must be real on testnet for judging (anchoring, x402 settlement, credential checks), and which may stay simulated if labelled? Current state: anchoring and its server check, wallet sign-in and Ed25519 verification of agent requests are real (in the sandbox the server signs with the agent's demo key); x402, "ZKP", CIS-8004 and CIS-3 are simulated (table in `docs/DEMO.md`).
 - Hosting platform: decided 2026-11-19, Render free web service (`render.yaml`). Open: whether judging needs state to survive restarts (then Render Starter + disk, about $7.25/month).
 
 ## Demo / delivery script
 <!-- Exact steps to show it working. Run this for real before every delivery. -->
-1. TODO
+Full script with pre-flight checklist, video storyboard and pitch outline: `docs/DEMO.md` (UI script not yet run end to end). In short:
+1. Warm the live URL, sign in with the owner wallet (testnet, enough CCD for one transaction).
+2. Register an agent with a VCDC domain; create a gated endpoint with an x402 fee (it gets the EU/EEA allow-list and limits by default).
+3. Sandbox: 402, simulated pay and retry gives 200; the jurisdiction/age preset gives 403.
+4. Audit ledger: anchor the root on testnet; wait for "verified" and open CCDScan.
+5. Revoke the agent; the "revoked" preset gives 403 `BLOCKED_REVOKED`.
