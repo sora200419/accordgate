@@ -34,7 +34,7 @@ Then open http://localhost:3000. `npm start` runs the same server; it serves the
 `render.yaml` is a Render Blueprint: one free web service, build `npm ci --include=dev && npm run build`, start `npm start`, health check `/api/health`, `NODE_ENV=production`, auto-deploy from `main` only after CI passes (`autoDeployTrigger: checksPass`; needs the GitHub checks on the commit, so Render has to see the CI workflow). In the Render dashboard choose New > Blueprint, pick this repository and enter `OWNER_ACCOUNTS` when asked. The server listens on the `PORT` the platform provides (default 3000 when unset or invalid).
 
 What the free plan means (accepted for the hackathon):
-- The service sleeps after 15 minutes without traffic; the first request afterwards takes about a minute. Open the URL before a demo.
+- The service sleeps after 15 minutes without traffic; the first request afterwards takes about a minute. Open the URL before a demo; the demo script, video storyboard and pitch outline are in `docs/DEMO.md`.
 - The filesystem is ephemeral: `data/gateway-state.json` is rebuilt from the seed after every sleep and every redeploy, so agents, policies, anchors and audit entries created on the live site are lost then. No `ACCORDGATE_DB_PATH` is set and no disk is attached.
 - Sign-in sessions, challenges and agent nonces are in memory, so after a restart the owner has to sign in again. This is expected.
 - The free plan runs one instance, which is what the in-memory state (SECURITY S8, S9) needs.
